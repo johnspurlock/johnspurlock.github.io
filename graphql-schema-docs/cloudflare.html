@@ -71070,6 +71070,8 @@
 &nbsp;&nbsp;datetimeMinute: <a href="#Time">Time!</a><br />
 &nbsp;&nbsp;<span class="c"># The endpoint that generated traffic</span><br />
 &nbsp;&nbsp;endpoint: <a href="#string">string!</a><br />
+&nbsp;&nbsp;<span class="c"># HTTP status code returned by the OHTTP gateway to the relay, 0 when no gateway response was received</span><br />
+&nbsp;&nbsp;gatewayStatusCode: <a href="#uint16">uint16!</a><br />
 &nbsp;&nbsp;<span class="c"># Proxy-level error classification, empty when no proxy-level error occurred</span><br />
 &nbsp;&nbsp;proxyStatus: <a href="#string">string!</a><br />
 &nbsp;&nbsp;<span class="c"># HTTP status code returned by the relay</span><br />
@@ -71143,6 +71145,14 @@
 &nbsp;&nbsp;endpoint_neq: <a href="#string">string</a><br />
 &nbsp;&nbsp;endpoint_notin: <a href="#string">[string!]</a><br />
 &nbsp;&nbsp;endpoint_notlike: <a href="#string">string</a><br />
+&nbsp;&nbsp;gatewayStatusCode: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;gatewayStatusCode_geq: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;gatewayStatusCode_gt: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;gatewayStatusCode_in: <a href="#uint16">[uint16!]</a><br />
+&nbsp;&nbsp;gatewayStatusCode_leq: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;gatewayStatusCode_lt: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;gatewayStatusCode_neq: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;gatewayStatusCode_notin: <a href="#uint16">[uint16!]</a><br />
 &nbsp;&nbsp;proxyStatus: <a href="#string">string</a><br />
 &nbsp;&nbsp;proxyStatus_geq: <a href="#string">string</a><br />
 &nbsp;&nbsp;proxyStatus_gt: <a href="#string">string</a><br />
@@ -71205,6 +71215,10 @@
 &nbsp;&nbsp;endpoint_ASC<br />
 &nbsp;&nbsp;<span class="c"># endpoint descending</span><br />
 &nbsp;&nbsp;endpoint_DESC<br />
+&nbsp;&nbsp;<span class="c"># gatewayStatusCode ascending</span><br />
+&nbsp;&nbsp;gatewayStatusCode_ASC<br />
+&nbsp;&nbsp;<span class="c"># gatewayStatusCode descending</span><br />
+&nbsp;&nbsp;gatewayStatusCode_DESC<br />
 &nbsp;&nbsp;<span class="c"># proxyStatus ascending</span><br />
 &nbsp;&nbsp;proxyStatus_ASC<br />
 &nbsp;&nbsp;<span class="c"># proxyStatus descending</span><br />
@@ -119998,6 +120012,8 @@
 &nbsp;&nbsp;deviceOS: <a href="#string">string!</a><br />
 &nbsp;&nbsp;<span class="c"># The type of device associated with the event. Possible values are Mobile, Desktop, Tablet, Bot, Other, Unknown.</span><br />
 &nbsp;&nbsp;deviceType: <a href="#string">string!</a><br />
+&nbsp;&nbsp;<span class="c"># HTTP status returned by Cloudflare to the client. Zero when no edge response is available.</span><br />
+&nbsp;&nbsp;edgeResponseStatus: <a href="#uint16">uint16!</a><br />
 &nbsp;&nbsp;<span class="c"># The Turnstile ephemeral device ID associated with the event. Returns an empty string if not present.</span><br />
 &nbsp;&nbsp;ephemeralId: <a href="#string">string!</a><br />
 &nbsp;&nbsp;<span class="c"># Event ingestion source. Possible values are cdn or api.</span><br />
@@ -120190,6 +120206,14 @@
 &nbsp;&nbsp;deviceType_neq: <a href="#string">string</a><br />
 &nbsp;&nbsp;deviceType_notin: <a href="#string">[string!]</a><br />
 &nbsp;&nbsp;deviceType_notlike: <a href="#string">string</a><br />
+&nbsp;&nbsp;edgeResponseStatus: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;edgeResponseStatus_geq: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;edgeResponseStatus_gt: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;edgeResponseStatus_in: <a href="#uint16">[uint16!]</a><br />
+&nbsp;&nbsp;edgeResponseStatus_leq: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;edgeResponseStatus_lt: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;edgeResponseStatus_neq: <a href="#uint16">uint16</a><br />
+&nbsp;&nbsp;edgeResponseStatus_notin: <a href="#uint16">[uint16!]</a><br />
 &nbsp;&nbsp;ephemeralId: <a href="#string">string</a><br />
 &nbsp;&nbsp;ephemeralId_geq: <a href="#string">string</a><br />
 &nbsp;&nbsp;ephemeralId_gt: <a href="#string">string</a><br />
@@ -120387,6 +120411,10 @@
 &nbsp;&nbsp;deviceType_ASC<br />
 &nbsp;&nbsp;<span class="c"># deviceType descending</span><br />
 &nbsp;&nbsp;deviceType_DESC<br />
+&nbsp;&nbsp;<span class="c"># edgeResponseStatus ascending</span><br />
+&nbsp;&nbsp;edgeResponseStatus_ASC<br />
+&nbsp;&nbsp;<span class="c"># edgeResponseStatus descending</span><br />
+&nbsp;&nbsp;edgeResponseStatus_DESC<br />
 &nbsp;&nbsp;<span class="c"># ephemeralId ascending</span><br />
 &nbsp;&nbsp;ephemeralId_ASC<br />
 &nbsp;&nbsp;<span class="c"># ephemeralId descending</span><br />

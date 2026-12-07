@@ -71392,6 +71392,8 @@ type AccountOhttpRelayRequestMetricsAdaptiveGroupsDimensions {
   datetimeMinute: Time!
   # The endpoint that generated traffic
   endpoint: string!
+  # HTTP status code returned by the OHTTP gateway to the relay, 0 when no gateway response was received
+  gatewayStatusCode: uint16!
   # Proxy-level error classification, empty when no proxy-level error occurred
   proxyStatus: string!
   # HTTP status code returned by the relay
@@ -71465,6 +71467,14 @@ input AccountOhttpRelayRequestMetricsAdaptiveGroupsFilter_InputObject {
   endpoint_neq: string
   endpoint_notin: [string!]
   endpoint_notlike: string
+  gatewayStatusCode: uint16
+  gatewayStatusCode_geq: uint16
+  gatewayStatusCode_gt: uint16
+  gatewayStatusCode_in: [uint16!]
+  gatewayStatusCode_leq: uint16
+  gatewayStatusCode_lt: uint16
+  gatewayStatusCode_neq: uint16
+  gatewayStatusCode_notin: [uint16!]
   proxyStatus: string
   proxyStatus_geq: string
   proxyStatus_gt: string
@@ -71527,6 +71537,10 @@ enum AccountOhttpRelayRequestMetricsAdaptiveGroupsOrderBy {
   endpoint_ASC
   # endpoint descending
   endpoint_DESC
+  # gatewayStatusCode ascending
+  gatewayStatusCode_ASC
+  # gatewayStatusCode descending
+  gatewayStatusCode_DESC
   # proxyStatus ascending
   proxyStatus_ASC
   # proxyStatus descending
@@ -120320,6 +120334,8 @@ type ZoneUserProfilesRawEventsGroups {
   deviceOS: string!
   # The type of device associated with the event. Possible values are Mobile, Desktop, Tablet, Bot, Other, Unknown.
   deviceType: string!
+  # HTTP status returned by Cloudflare to the client. Zero when no edge response is available.
+  edgeResponseStatus: uint16!
   # The Turnstile ephemeral device ID associated with the event. Returns an empty string if not present.
   ephemeralId: string!
   # Event ingestion source. Possible values are cdn or api.
@@ -120512,6 +120528,14 @@ input ZoneUserProfilesRawEventsGroupsFilter_InputObject {
   deviceType_neq: string
   deviceType_notin: [string!]
   deviceType_notlike: string
+  edgeResponseStatus: uint16
+  edgeResponseStatus_geq: uint16
+  edgeResponseStatus_gt: uint16
+  edgeResponseStatus_in: [uint16!]
+  edgeResponseStatus_leq: uint16
+  edgeResponseStatus_lt: uint16
+  edgeResponseStatus_neq: uint16
+  edgeResponseStatus_notin: [uint16!]
   ephemeralId: string
   ephemeralId_geq: string
   ephemeralId_gt: string
@@ -120709,6 +120733,10 @@ enum ZoneUserProfilesRawEventsGroupsOrderBy {
   deviceType_ASC
   # deviceType descending
   deviceType_DESC
+  # edgeResponseStatus ascending
+  edgeResponseStatus_ASC
+  # edgeResponseStatus descending
+  edgeResponseStatus_DESC
   # ephemeralId ascending
   ephemeralId_ASC
   # ephemeralId descending
